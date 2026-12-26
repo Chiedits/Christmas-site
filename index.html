@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Merry Christmas | Chimax Productions</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@600;800&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#b3132b;--green:#0d3b2a;--gold:#f0c968;--white:#fff9ef;--paper:#fff9ef;--ink:#1d2b24;--card:#fff;--accent:#b3132b}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#0c1c15;--ink:#f6efe2;--card:#16302a;--accent:#ff7385}}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{font-family:Poppins,sans-serif;background:var(--paper);color:var(--ink);line-height:1.7;overflow-x:hidden}
+nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:8px 6%;background:rgba(9,40,28,.88);backdrop-filter:blur(10px)}
+.logo{font:1.8rem 'Great Vibes',cursive;color:var(--gold);text-decoration:none}
+nav ul{display:flex;gap:26px;list-style:none}
+nav ul a{color:var(--white);text-decoration:none}
+nav ul a:hover{color:var(--gold)}
+#menu{display:none;background:none;border:1px solid var(--gold);color:var(--gold);border-radius:8px;padding:6px 14px;font:500 .9rem Poppins,sans-serif}
+header{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:100px 20px 110px;overflow:hidden;color:var(--white);background:radial-gradient(circle at 50% 20%,#1c6a4a,#0d3b2a 50%,#06170f)}
+header::after{content:"";position:absolute;bottom:-70px;left:-10%;right:-10%;height:125px;border-radius:50% 50% 0 0;background:var(--paper)}
+canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.star{position:absolute;top:15%;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 30px 12px var(--gold);animation:glow 3s infinite}
+.star::before,.star::after{content:"";position:absolute;left:6px;top:-43px;width:2px;height:100px;background:linear-gradient(transparent,#fff,transparent)}
+.star::after{transform:rotate(90deg)}
+h1{position:relative;line-height:1.15}
+.merry{display:block;font:clamp(4rem,18vw,8rem)/1.1 'Great Vibes',cursive;color:var(--gold);animation:rise 1.2s both}
+.xmas{display:block;font:800 clamp(2.7rem,13vw,7rem)/1.15 'Playfair Display',serif;text-shadow:0 6px 30px #0008}
+.xmas span{display:inline-block;animation:rise .9s both,float 4s ease-in-out infinite}
+header p{position:relative;max-width:520px;margin:18px auto 32px;font-weight:300;animation:rise 1s 1.2s both}
+.btn{position:relative;overflow:hidden;padding:17px 34px;border-radius:50px;border:2px solid var(--gold);background:linear-gradient(135deg,#e01e3c,#8f0a1f);color:#fff;font-weight:700;text-decoration:none;animation:pulse 2s infinite;transition:scale .25s}
+.btn:hover{scale:1.07}
+.btn:active{scale:.95}
+.btn::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(90deg,transparent,#fff7,transparent);transform:skewX(-20deg);animation:shine 2.6s infinite}
+.ribbon{background:var(--red);color:var(--white);overflow:hidden;white-space:nowrap;padding:6px 0;font:2rem 'Great Vibes',cursive}
+.ribbon div{display:inline-block;animation:slide 25s linear infinite}
+section{padding:80px 7%;text-align:center}
+h2{font:800 clamp(2rem,7vw,3.2rem)/1.2 'Playfair Display',serif;color:var(--accent);margin-bottom:16px}
+.lead{max-width:620px;margin:0 auto}
+.script{font:2.2rem 'Great Vibes',cursive;color:#ffe3a3}
+#king{background:linear-gradient(160deg,#8f0a1f,#4d0511);color:var(--white)}
+#king h2,footer h2{color:var(--gold)}
+.titles{margin-top:30px;font:600 clamp(1.5rem,6vw,2.4rem)/1.8 'Playfair Display',serif;color:var(--gold)}
+.titles span{display:block}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;max-width:960px;margin:30px auto 0}
+details{align-self:start;background:var(--card);border-top:5px solid var(--green);border-radius:18px;padding:24px;box-shadow:0 12px 30px #0002}
+summary{cursor:pointer;font:600 1.3rem 'Playfair Display',serif}
+details p{margin-top:12px;animation:rise .6s both}
+footer{background:var(--green);color:var(--white)}
+footer a{color:var(--gold)}
+.reveal{opacity:0;translate:0 45px;transition:opacity .9s,translate .9s}
+.reveal.show{opacity:1;translate:none}
+@keyframes rise{from{opacity:0;translate:0 50px}}
+@keyframes float{50%{transform:translateY(-9px)}}
+@keyframes glow{50%{scale:1.25}}
+@keyframes pulse{from{box-shadow:0 0 0 0 #f0c968aa}to{box-shadow:0 0 0 22px #f0c96800}}
+@keyframes shine{60%,to{left:140%}}
+@keyframes slide{to{transform:translateX(-50%)}}
+@media(max-width:700px){#menu{display:block}nav ul{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:center;padding:18px;background:#09281c}nav ul.open{display:flex}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.reveal{opacity:1;translate:none}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="logo" href="#home">Merry Christmas</a>
+  <button id="menu" aria-expanded="false">Menu</button>
+  <ul id="links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#king">The King</a></li>
+    <li><a href="#explore">Explore</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<header id="home">
+  <canvas id="snow"></canvas>
+  <div class="star"></div>
+  <h1 aria-label="Merry Christmas"><span class="merry">Merry</span><span class="xmas" aria-hidden="true">Christmas</span></h1>
+  <p>A time set apart for Christ. Wishing you and your family joy, peace and love as we celebrate our Saviour’s birth.</p>
+  <a class="btn" href="watch.html">🎁 Watch the Christmas video</a>
+</header>
+
+<div class="ribbon"><div id="ribbon"></div></div>
+
+<section id="king">
+  <p class="script reveal">Unto us a child is born</p>
+  <h2 class="reveal">The birth of the King</h2>
+  <p class="lead reveal">In a humble manger in Bethlehem, the greatest King of all was born. Angels sang, shepherds ran to see Him and wise men bowed. He came to bring light, hope and salvation.</p>
+  <div class="titles">
+    <span class="reveal">King of Kings</span>
+    <span class="reveal">Lord of Lords</span>
+    <span class="reveal">Prince of Peace</span>
+    <span class="reveal">Christ Jesus</span>
+  </div>
+</section>
+
+<section id="explore">
+  <h2 class="reveal">Explore</h2>
+  <p class="reveal">Tap a card to learn more.</p>
+  <div class="cards">
+    <details class="reveal"><summary>⭐ The promise</summary><p>“For unto us a child is born, unto us a son is given…” Isaiah 9:6 (KJV)</p></details>
+    <details class="reveal"><summary>👶 The birth</summary><p>“For unto you is born this day in the city of David a Saviour, which is Christ the Lord.” Luke 2:11 (KJV)</p></details>
+    <details class="reveal"><summary>🎁 The gift</summary><p>“For God so loved the world, that he gave his only begotten Son…” John 3:16 (KJV)</p></details>
+  </div>
+</section>
+
+<section id="about">
+  <h2 class="reveal">About the author</h2>
+  <p class="lead reveal">Chimax Productions created this site to share the joy of Christmas and point every heart to the reason for the season: Jesus Christ.</p>
+</section>
+
+<footer>
+  <section id="contact">
+    <h2 class="reveal">Contact us</h2>
+    <p class="reveal">Call <a href="tel:+2348148446153">0814-844-6153</a> or <a href="https://wa.me/2348148446153">chat on WhatsApp</a></p>
+    <p class="reveal">© 2026 Chimax Productions</p>
+  </section>
+</footer>
+
+<script>
+const $=s=>document.querySelector(s);
+$('#menu').onclick=()=>$('#menu').setAttribute('aria-expanded',$('#links').classList.toggle('open'));
+$('#links').onclick=()=>$('#links').classList.remove('open');
+
+const word=$('.xmas');
+word.innerHTML=[...word.textContent].map((c,i)=>`<span style="animation-delay:${.4+i*.09}s,${1.5+i*.15}s">${c}</span>`).join('');
+$('#ribbon').textContent='Merry Christmas to you ✦ '.repeat(12);
+
+const seen=new IntersectionObserver(list=>list.forEach(e=>e.isIntersecting&&e.target.classList.add('show')),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>seen.observe(el));
+
+const c=$('#snow'),g=c.getContext('2d');
+let flakes=[];
+function size(){
+  c.width=c.offsetWidth;c.height=c.offsetHeight;
+  flakes=Array.from({length:Math.min(150,c.width/6)},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*2.5+.8,s:Math.random()+.3}));
+}
+function draw(t){
+  g.clearRect(0,0,c.width,c.height);g.fillStyle='#fffc';
+  for(const f of flakes){
+    f.y=(f.y+f.s)%c.height;
+    g.beginPath();g.arc(f.x+Math.sin(t/900+f.r*9)*12,f.y,f.r,0,7);g.fill();
+  }
+  requestAnimationFrame(draw);
+}
+addEventListener('resize',size);size();requestAnimationFrame(draw);
+</script>
+</body>
+</html>
